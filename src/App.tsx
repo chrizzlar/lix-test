@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { lx } from '@leanix/reporting';
 import type { FactSheet, LoadStatus } from './types';
+import { StatCard } from './components/StatCard';
 
 export default function App() {
   const [status, setStatus] = useState<LoadStatus>('loading');
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [factSheets, setFactSheets] = useState<FactSheet[]>([]);
 
@@ -20,7 +22,9 @@ export default function App() {
         return;
       }
 
-      // Production: native LeanIX facet filter bar delivers filtered data via callback
+      // Production: native LeanIX filter bar — delivers filtered Applications via callback.
+      // facetFiltersChangedCallback fires first so we can show a refresh indicator
+      // without hiding existing data behind a full-page loader.
       lx.ready({
         facets: [
           {
@@ -32,16 +36,18 @@ export default function App() {
               'tags { name }',
             ],
             facetFiltersChangedCallback: () => {
-              setStatus('loading');
+              setIsRefreshing(true);
               setError(null);
             },
             callback: (data: unknown) => {
               try {
                 setFactSheets(data as FactSheet[]);
                 setStatus('success');
+                setIsRefreshing(false);
               } catch (err) {
                 setError(formatError(err));
                 setStatus('error');
+                setIsRefreshing(false);
               }
             },
           },
@@ -65,11 +71,24 @@ export default function App() {
 
   return (
     <div className="lx-report">
-      <h1>LeanIX Report Foundation</h1>
-      <p>{factSheets.length} Application(s)</p>
-      <ul>
+      <div className="stat-grid">
+        <StatCard
+          label="Filtered Applications"
+          value={factSheets.length}
+          isLoading={isRefreshing}
+        />
+      </div>
+
+      <ul className="fs-list">
         {factSheets.map(fs => (
-          <li key={fs.id}>{fs.displayName}</li>
+          <li key={fs.id} className="fs-item">
+            <span className="fs-name">{fs.displayName}</span>
+            {fs.lifecycle?.phases[0] && (
+              <span className={`fs-badge fs-badge--${fs.lifecycle.phases[0].phase}`}>
+                {fs.lifecycle.phases[0].phase}
+              </span>
+            )}
+          </li>
         ))}
       </ul>
     </div>

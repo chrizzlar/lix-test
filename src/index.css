@@ -8,6 +8,8 @@ body {
   background: #f5f7fa;
 }
 
+/* ── Loading / error states ─────────────────────────────────────── */
+
 .lx-state {
   display: flex;
   align-items: center;
@@ -17,26 +19,61 @@ body {
   font-size: 16px;
 }
 
-.lx-error {
-  color: #b91c1c;
-}
+.lx-error { color: #b91c1c; }
+
+/* ── Report layout ───────────────────────────────────────────────── */
 
 .lx-report {
   padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-.lx-report h1 {
-  font-size: 20px;
-  font-weight: 600;
-  margin: 0 0 8px;
+/* ── Stat cards ──────────────────────────────────────────────────── */
+
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
-.lx-report p {
+.stat-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  padding: 18px 24px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  transition: opacity .2s ease;
+}
+
+.stat-card--loading {
+  opacity: .5;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: #111827;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 500;
   color: #6b7280;
-  margin: 0 0 16px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
 }
 
-.lx-report ul {
+/* ── Fact Sheet list ─────────────────────────────────────────────── */
+
+.fs-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -45,9 +82,34 @@ body {
   gap: 4px;
 }
 
-.lx-report li {
+.fs-item {
   background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
   padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
+
+.fs-name {
+  font-weight: 500;
+}
+
+/* ── Lifecycle badges ────────────────────────────────────────────── */
+
+.fs-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+
+.fs-badge--active     { background: #dcfce7; color: #166534; }
+.fs-badge--plan       { background: #dbeafe; color: #1e40af; }
+.fs-badge--phaseOut   { background: #fef9c3; color: #854d0e; }
+.fs-badge--endOfLife  { background: #fee2e2; color: #991b1b; }
