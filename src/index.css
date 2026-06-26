@@ -1,0 +1,53 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #1d2129;
+  background: #f5f7fa;
+}
+
+.lx-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.lx-error {
+  color: #b91c1c;
+}
+
+.lx-report {
+  padding: 24px;
+}
+
+.lx-report h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.lx-report p {
+  color: #6b7280;
+  margin: 0 0 16px;
+}
+
+.lx-report ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lx-report li {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px 14px;
+}

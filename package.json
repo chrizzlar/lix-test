@@ -1,0 +1,32 @@
+{
+  "name": "leanix-report-foundation",
+  "description": "LeanIX Custom Report — Grundgerüst",
+  "author": "chris.wagner86@googlemail.com",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "local": "vite",
+    "build": "tsc && vite build",
+    "upload": "tsc && vite build --mode upload"
+  },
+  "leanixReport": {
+    "id": "net.myorg.leanix_report_foundation",
+    "title": "LeanIX Report Foundation",
+    "defaultConfig": {}
+  },
+  "dependencies": {
+    "@leanix/reporting": "^0.4.178",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@sap/vite-plugin-leanix-custom-report": "^8.6.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^6.0.2",
+    "typescript": "^5.5.3",
+    "vite": "^8.0.14"
+  }
+}

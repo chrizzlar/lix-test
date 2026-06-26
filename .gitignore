@@ -1,0 +1,11 @@
+node_modules/
+dist/
+
+# LeanIX workspace credentials — never commit these
+lxr.json
+.lxr.json
+
+# Local env overrides
+.env
+.env.*
+*.local
